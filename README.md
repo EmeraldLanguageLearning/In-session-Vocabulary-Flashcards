@@ -27,6 +27,8 @@ On a deck, choose **Download ▾ › Share PDF link** (or **Share PDF link** und
 - Link format: `…/In-session-Vocabulary-Flashcards/?pdf=<Tab name>` (add `&layout=cards` for cut-out cards).
 - When the learner opens it, the page builds the PDF from the sheet in their browser and downloads it (on iPad/iPhone they tap "Download the PDF").
 - Works for decks set to `Show: No`, so you can keep per-group session vocabulary off the home page and still send it.
+- Study mode is the Word Lens "desk stack": 3D cards drawn with three.js r159 (MIT), copied into `vendor/three.min.js`. Old iPads, and decks with pictures, get a flat card with the same buttons (`?flat=1` forces it for testing).
+- Interface in English or French (EN/FR switch, shared with the Emerald tools through `ell-lang`); deck content stays as written in the sheet. The teacher area stays in English.
 - The PDF library (jsPDF 2.5.1) loads from a public CDN (cdnjs, with jsDelivr and unpkg as fallbacks); the fonts in `fonts/` are a subset of DejaVu Sans so phonetic symbols print correctly.
 
 ## Teacher area (PIN)

@@ -95,32 +95,67 @@ h1.sec{font-family:var(--font-head);font-weight:300;text-transform:uppercase;col
 .tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:10px 0 24px}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;font-weight:600;color:var(--text);cursor:pointer;margin-bottom:-1px}
 .tabs button.on{color:var(--emerald-link);border-bottom-color:var(--emerald)}
-.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:8px}
-.progress div{height:100%;background:var(--emerald);width:0;transition:width .3s}
-.counter{text-align:center;font-size:.9rem;margin-bottom:14px}
-.scene{-webkit-perspective:1400px;perspective:1400px;max-width:640px;margin:0 auto;height:340px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-@media (max-width:600px){.scene{height:300px}}
-.card{position:relative;width:100%;height:100%;-webkit-transition:-webkit-transform .5s;transition:transform .5s;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
-.card.flipped{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
-.face{position:absolute;top:0;left:0;right:0;bottom:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;overflow:auto}
-.face.front{background:var(--bg-soft);border:1px solid var(--line)}
-.face.back{background:#fff;border:2px solid var(--emerald);-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
-.face .lbl{position:absolute;top:12px;left:16px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--emerald-soft);font-weight:600}
-.face .main{font-family:var(--font-head);font-weight:700;color:var(--text-strong);font-size:clamp(1.3rem,4.5vw,2.1rem);line-height:1.35}
-.face.back .main{font-weight:400;font-size:clamp(1.05rem,3.4vw,1.45rem)}
-.face .ex{margin-top:16px;font-style:italic;color:var(--text)}
-.face .nt{margin-top:10px;font-size:.85rem;color:var(--emerald-dark)}
-.face img{max-width:100%;max-height:150px;margin-bottom:14px;border-radius:4px}
-.hint{text-align:center;font-size:.8rem;margin:10px 0 16px}
-.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
-.controls .btn{min-width:110px}
 .btn.again{background:#fff;color:#b5654f;border-color:#d9a596}
 .btn.again:hover{background:#fff6f4}
-.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:22px;font-size:.9rem}
-.opts label{cursor:pointer}
-.opts input{accent-color:var(--emerald)}
-.done{text-align:center;max-width:520px;margin:30px auto;background:var(--bg-soft);border-radius:4px;padding:30px}
-.done h2{font-family:var(--font-head);color:var(--text-strong);margin:0 0 8px}
+/* Study desk: same "desk stack" as Word Lens. 3D cards with three.js; a flat card on old devices */
+.deskwrap{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg-soft);background:radial-gradient(120% 90% at 50% 30%,#fff,var(--bg-soft) 70%);display:flex;flex-direction:column}
+.deskwrap.full{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;border:0;border-radius:0}
+body.deskfull{overflow:hidden}
+.dtop{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:#fff}
+.dtop .sp{flex:1}
+#dProg{font-weight:600;color:var(--text-strong);font-size:.95rem}
+.tool{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:4px;min-height:40px;min-width:40px;padding:0 10px;color:var(--text);font-weight:600;font-size:.9rem;cursor:pointer;justify-content:center}
+.tool:hover{color:var(--emerald-link);border-color:var(--emerald)}
+.tool[aria-pressed=true]{color:var(--emerald-dark);border-color:var(--emerald);background:#EEF7F3}
+.tool svg{flex:0 0 auto}
+.dstage{position:relative;height:58vh;min-height:320px;max-height:560px;touch-action:none;cursor:-webkit-grab;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.deskwrap.full .dstage{-webkit-box-flex:1;flex:1;height:auto;max-height:none}
+.dstage canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.deskwrap.flat .dstage{height:auto;min-height:0;max-height:none;padding:28px 12px}
+.deskwrap.flat.full .dstage{display:flex;align-items:center;justify-content:center}
+#dFb{width:100%}
+.scene{position:relative;width:92%;max-width:640px;margin:0 auto;-webkit-perspective:1400px;perspective:1400px}
+.scene:before{content:"";display:block;padding-top:62.5%}
+.card{position:absolute;top:0;left:0;width:100%;height:100%;-webkit-transition:-webkit-transform .5s;transition:transform .5s;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.card.flipped{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.face{position:absolute;top:0;left:0;right:0;bottom:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 26px 28px;text-align:center;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.14)}
+.face:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:var(--emerald)}
+.face.back{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.face .lbl{position:absolute;top:16px;left:20px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--emerald-soft);font-weight:600}
+.face .brand{position:absolute;bottom:12px;right:20px;font-size:.7rem;font-weight:600;color:var(--line-strong);max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.face .main{font-family:var(--font-head);font-weight:700;color:var(--text-strong);font-size:clamp(1.3rem,5vw,2.4rem);line-height:1.25}
+.face.back .main{color:var(--emerald-dark);font-size:clamp(1.15rem,4vw,1.8rem)}
+.face .rule{width:70%;height:1px;background:var(--line);margin:14px 0 10px}
+.face .ex{font-style:italic;color:var(--text);font-size:clamp(.9rem,2.6vw,1.05rem)}
+.face .nt{margin-top:6px;font-size:.85rem;color:var(--emerald-soft);font-style:italic}
+.face img{max-width:100%;max-height:45%;margin-bottom:10px;border-radius:4px}
+.dend{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;background:rgba(249,249,249,.86);padding:16px;z-index:3;cursor:default}
+.dend>div{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:26px;text-align:center;width:100%;max-width:440px}
+.dend h2{font-family:var(--font-head);font-weight:300;text-transform:uppercase;color:var(--emerald-dark);font-size:1.8rem;margin:0 0 6px}
+.brow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.deskwrap.flat .dend{position:static;background:none;padding:0}
+.dhint{text-align:center;font-size:.85rem;color:var(--emerald-soft);margin:0;padding:6px 12px 0}
+.dbar{display:flex;justify-content:center;align-items:center;gap:10px;padding:10px 12px 14px}
+.dbar .btn{min-width:110px;min-height:44px}
+.dbar .say.inline{width:44px;height:44px;margin:0;flex:0 0 44px}
+.dbar .say.inline svg{width:20px;height:20px}
+.deskwrap.done .dbar,.deskwrap.done .dhint{visibility:hidden}
+.deskwrap.flat.done .dhint,.deskwrap.flat.done .dbar{display:none}
+@media (max-width:600px){.dtop{gap:5px;padding:8px}.tool{padding:0 8px;min-height:38px;min-width:38px}.tool .lbl{display:none}#dProg{font-size:.85rem}.dbar{gap:6px}.dbar .btn{min-width:0;flex:1;padding-left:6px;padding-right:6px}.dstage{height:52vh}}
+/* EN / FR switch (same as the other Emerald tools) */
+.lang{display:inline-flex;border:1px solid var(--emerald);border-radius:4px;overflow:hidden;margin-left:18px;vertical-align:middle;flex:0 0 auto}
+.lang button{border:0;background:#fff;color:var(--emerald-dark);padding:5px 10px;min-height:34px;font-weight:600;cursor:pointer;font-size:.88rem}
+.lang button[aria-pressed=true]{background:var(--emerald);color:#fff}
+.topr{display:flex;align-items:center}
+@media (max-width:600px){.top{flex-wrap:wrap;row-gap:8px}.topr{width:100%;justify-content:space-between}.top nav a:first-child{margin-left:0}.lang{margin-left:10px}.lang button{padding:4px 8px}}
+@media (prefers-color-scheme: dark){
+  .deskwrap{background:radial-gradient(120% 90% at 50% 30%,var(--card),var(--bg) 70%)}
+  .dtop,.tool,.face,.dend>div,.lang button{background:var(--card)}
+  .lang button[aria-pressed=true]{background:var(--emerald)}
+  .tool[aria-pressed=true]{background:var(--tint)}
+  .dend{background:rgba(20,25,24,.86)}
+  .face{box-shadow:0 12px 24px rgba(0,0,0,.45)}
+}
 .listview{width:100%;border-collapse:collapse;font-size:.95rem}
 .listview th{font-family:var(--font-head);text-align:left;color:var(--text-strong);border-bottom:2px solid var(--emerald);padding:8px}
 .listview td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
@@ -249,10 +284,9 @@ fieldset.who input{accent-color:var(--emerald)}
   .overlay{background:rgba(0,0,0,.6)}
   /* the official logo stays as it is, on a light plate so it remains legible */
   .top img{background:#F4F7F6;border-radius:6px;padding:4px 8px;box-sizing:content-box}
-  .progress{background:var(--line)}
 }
 @media (prefers-reduced-motion: reduce){
-  .card,.progress div{-webkit-transition:none;transition:none}
+  .card{-webkit-transition:none;transition:none}
   .spinner{animation-duration:3s;-webkit-animation-duration:3s}
   .dots.shake{animation:none;-webkit-animation:none}
 }
@@ -290,30 +324,31 @@ fieldset.who input{accent-color:var(--emerald)}
   <a id="logoLink" href="https://emeraldlanguagelearning.github.io/Emerald-web/" aria-label="Emerald tools home"><img src="logo.png" width="306" height="90" alt="Emerald Language Learning"></a>
   <script>/* In the Emerald Tools Android app, the logo goes back to the app's own home page */
   if(window.EmeraldAndroid){ document.getElementById('logoLink').href='https://appassets.androidplatform.net/assets/index.html'; }</script>
-  <nav id="topNav"><a id="navDecks" class="active" onclick="goHome()">Decks</a><a id="navPacks" onclick="location.hash='packs'">Packs</a><a id="navRefresh" onclick="reloadAll()" title="Load the latest cards from the sheet">Refresh</a><a id="navTeacher" onclick="location.hash='teacher'">Teachers</a></nav>
+  <div class="topr"><nav id="topNav"><a id="navDecks" class="active" onclick="goHome()" data-i18n="navDecks">Decks</a><a id="navPacks" onclick="location.hash='packs'" data-i18n="navPacks">Packs</a><a id="navRefresh" onclick="reloadAll()" title="Load the latest cards from the sheet" data-i18n="navRefresh" data-i18n-title="navRefreshT">Refresh</a><a id="navTeacher" onclick="location.hash='teacher'" data-i18n="navTeacher">Teachers</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button id="lgEN" aria-pressed="true" onclick="setLang('en')">EN</button><button id="lgFR" aria-pressed="false" onclick="setLang('fr')">FR</button></div></div>
 </header>
 
 <main class="wrap">
   <!-- HOME -->
   <section id="home">
     <h1 class="sec">Flashcards</h1>
-    <p class="lead">Pick a deck to study online, print it as cut-out cards, or download it for Anki, Quizlet or a spreadsheet.</p>
+    <p class="lead" data-i18n="lead">Pick a deck to study online, print it as cut-out cards, or download it for Anki, Quizlet or a spreadsheet.</p>
     <div class="hometabs" role="tablist">
-      <button id="htDecks" class="on" onclick="location.hash=''">Decks</button>
-      <button id="htPacks" onclick="location.hash='packs'">Flash card packs</button>
+      <button id="htDecks" class="on" onclick="location.hash=''" data-i18n="htDecks">Decks</button>
+      <button id="htPacks" onclick="location.hash='packs'" data-i18n="htPacks">Flash card packs</button>
     </div>
     <div id="homePacks" class="hidden">
       <div class="chips" id="pkChips"></div>
-      <div id="ppState" class="state"><div class="spinner"></div>Loading packs…</div>
+      <div id="ppState" class="state"><div class="spinner"></div><span data-i18n="loadingPacks">Loading packs…</span></div>
       <div class="grid" id="ppGrid"></div>
     </div>
     <div id="homeDecks">
     <div class="filters" id="filters">
-      <input id="q" type="search" placeholder="Search decks" aria-label="Search decks" oninput="renderDecks()">
+      <input id="q" type="search" placeholder="Search decks" aria-label="Search decks" data-i18n-ph="search" data-i18n-aria="search" oninput="renderDecks()">
       <select id="fCat" aria-label="Category" onchange="renderDecks()"><option value="">All categories</option></select>
       <select id="fLvl" aria-label="Level" onchange="renderDecks()"><option value="">All levels</option></select>
     </div>
-    <div id="homeState" class="state"><div class="spinner"></div>Loading decks…</div>
+    <div id="homeState" class="state"><div class="spinner"></div><span data-i18n="loadingDecks">Loading decks…</span></div>
     <div class="grid" id="grid"></div>
     </div>
     <p class="note" id="updated"></p>
@@ -326,60 +361,65 @@ fieldset.who input{accent-color:var(--emerald)}
       <button id="backBtn" class="btn ghost small" onclick="goHome()">← All decks</button>
     </div>
     <div class="tabs" role="tablist">
-      <button id="tabCards" class="on" role="tab" onclick="setMode('cards')">Cards</button>
-      <button id="tabList" role="tab" onclick="setMode('list')">Word list</button>
+      <button id="tabCards" class="on" role="tab" onclick="setMode('cards')" data-i18n="tabCards">Cards</button>
+      <button id="tabList" role="tab" onclick="setMode('list')" data-i18n="tabList">Word list</button>
     </div>
     <div id="studyState" class="state hidden"></div>
 
     <div id="modeCards">
-      <div class="progress"><div id="bar"></div></div>
-      <div class="counter" id="counter"></div>
-      <div id="cardBox">
-        <div class="scene" id="scene" onclick="flip()" role="button" tabindex="0" aria-label="Flip card">
-          <div class="card" id="card">
-            <div class="face front"><span class="lbl" id="lblFront">Front</span><div id="frontBody"></div></div>
-            <div class="face back"><span class="lbl" id="lblBack">Back</span><div id="backBody"></div></div>
+      <div class="deskwrap" id="deskWrap">
+        <div class="dtop">
+          <span id="dProg" aria-live="polite"></span><span class="sp"></span>
+          <button class="tool" id="dDir" onclick="deskSwap()"></button>
+          <button class="tool" id="dShuf" onclick="deskShuffle()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span class="lbl" data-i18n="shuffle">Shuffle</span></button>
+          <button class="tool" id="dEx" aria-pressed="true" onclick="deskToggleEx()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg><span class="lbl" data-i18n="examples">Examples</span></button>
+          <button class="tool" id="dFull" onclick="deskFull()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+        </div>
+        <div class="dstage" id="dStage">
+          <canvas id="dCv" class="hidden"></canvas>
+          <div id="dFb" class="hidden">
+            <div class="scene" id="scene">
+              <div class="card" id="card">
+                <div class="face front"><span class="lbl" id="lblFront"></span><div id="frontBody"></div><span class="brand" id="brandF"></span></div>
+                <div class="face back"><span class="lbl" id="lblBack"></span><div id="backBody"></div><span class="brand" id="brandB"></span></div>
+              </div>
+            </div>
           </div>
+          <div class="dend hidden" id="dEnd"><div><h2 id="dEndT"></h2><p id="dEndP"></p><div class="brow"><button class="btn" id="dMissed" onclick="deskMissed()"></button><button class="btn ghost" onclick="deskRestart()" data-i18n="restart">Start again</button></div></div></div>
         </div>
-        <p class="hint">Tap the card to turn it over, and the speaker to hear the word. Keyboard: space to flip, ← → to move.</p>
-        <div class="controls">
-          <button class="btn ghost" onclick="prev()">← Previous</button>
-          <button class="btn again" onclick="mark(false)">Again</button>
-          <button class="btn" onclick="mark(true)">I knew it</button>
-          <button class="btn ghost" onclick="next()">Next →</button>
-        </div>
-        <div class="opts">
-          <label><input type="checkbox" id="optShuffle" onchange="restart()"> Shuffle</label>
-          <label><input type="checkbox" id="optReverse" onchange="restart()"> Show the back first</label>
-          <label><input type="checkbox" id="optExample" checked onchange="renderCard()"> Show examples</label>
+        <p class="dhint" data-i18n="dHint">Tap the card to flip it. Swipe right if you know it, left to see it again.</p>
+        <div class="dbar">
+          <button class="btn again" id="dAgain" onclick="deskAgain()" data-i18n="again">← Again</button>
+          <button class="btn ghost" id="dFlip" onclick="deskFlip()" data-i18n="flip">Flip</button>
+          <button class="say inline" id="dSay" data-say="" onclick="sayBtn(this,event)" data-i18n-aria="listen"></button>
+          <button class="btn" id="dKnow" onclick="deskKnow()" data-i18n="know">Know →</button>
         </div>
       </div>
-      <div id="doneBox" class="done hidden"></div>
     </div>
 
     <div id="modeList" class="hidden">
-      <table class="listview"><thead><tr><th>Front</th><th>Back</th></tr></thead><tbody id="listBody"></tbody></table>
+      <table class="listview"><thead><tr><th data-i18n="fWord">Word</th><th data-i18n="fMeaning">Meaning</th></tr></thead><tbody id="listBody"></tbody></table>
     </div>
 
     <div class="study-dl">
-      <button id="shareBtn" class="btn small" onclick="openShare(cur.deck)">Share with a learner</button>
-      <button class="btn ghost small" onclick="printDeck(cur.deck)">Print cards (PDF)</button>
-      <button class="btn ghost small" onclick="downloadDeck(cur.deck,'csv')">Download CSV</button>
-      <button class="btn ghost small" onclick="downloadDeck(cur.deck,'anki')">Download for Anki</button>
-      <button class="btn ghost small" onclick="downloadDeck(cur.deck,'quizlet')">Download for Quizlet</button>
+      <button id="shareBtn" class="btn small" onclick="openShare(cur.deck)" data-i18n="share">Share with a learner</button>
+      <button class="btn ghost small" onclick="printDeck(cur.deck)" data-i18n="printCards">Print cards (PDF)</button>
+      <button class="btn ghost small" onclick="downloadDeck(cur.deck,'csv')" data-i18n="dlCsv">Download CSV</button>
+      <button class="btn ghost small" onclick="downloadDeck(cur.deck,'anki')" data-i18n="dlAnki">Download for Anki</button>
+      <button class="btn ghost small" onclick="downloadDeck(cur.deck,'quizlet')" data-i18n="dlQuizlet">Download for Quizlet</button>
     </div>
   </section>
 
   <!-- LEARNER PDF PAGE (opened from a shared ?pdf= link) -->
   <section id="learner" class="learner hidden">
-    <h1 class="sec" style="margin-top:10px">Your vocabulary</h1>
+    <h1 class="sec" style="margin-top:10px" data-i18n="yourVocab">Your vocabulary</h1>
     <div class="box">
       <h2 id="lTitle">Loading…</h2>
       <p id="lDesc"></p>
-      <div id="lStatus" class="state" style="padding:10px"><div class="spinner"></div>Preparing your PDF…</div>
-      <button id="lBtn" class="btn hidden" onclick="savePdf()">Download the PDF</button>
-      <a id="lStudy" class="alt hidden" href="#">Study these words online instead</a>
-      <a id="lBack" class="alt hidden" href="#">← Back to my vocabulary</a>
+      <div id="lStatus" class="state" style="padding:10px"><div class="spinner"></div><span data-i18n="preparing">Preparing your PDF…</span></div>
+      <button id="lBtn" class="btn hidden" onclick="savePdf()" data-i18n="dlPdf">Download the PDF</button>
+      <a id="lStudy" class="alt hidden" href="#" data-i18n="studyOnline">Study these words online instead</a>
+      <a id="lBack" class="alt hidden" href="#" data-i18n="backVocab">← Back to my vocabulary</a>
     </div>
   </section>
 
@@ -479,12 +519,12 @@ fieldset.who input{accent-color:var(--emerald)}
   <section id="packView" class="hidden">
     <div class="packhead">
       <div class="who" id="pkWho"></div>
-      <a id="pkBack" class="btn ghost small hidden" href="#packs">← All packs</a>
+      <a id="pkBack" class="btn ghost small hidden" href="#packs" data-i18n="allPacks">← All packs</a>
       <h1 class="sec" id="pkTitle" style="margin-top:6px">Your vocabulary</h1>
     </div>
     <div class="packmsg hidden" id="pkMsg"></div>
-    <div id="pkState" class="state"><div class="spinner"></div>Loading your decks…</div>
-    <div style="text-align:center;margin:10px 0 0" id="pkAllBox" class="hidden"><button class="btn" id="pkAll" onclick="packPdf()">Download everything as one PDF</button> <span id="pkAllMsg" class="msg"></span></div>
+    <div id="pkState" class="state"><div class="spinner"></div><span data-i18n="loadingYour">Loading your decks…</span></div>
+    <div style="text-align:center;margin:10px 0 0" id="pkAllBox" class="hidden"><button class="btn" id="pkAll" onclick="packPdf()" data-i18n="dlAll">Download everything as one PDF</button> <span id="pkAllMsg" class="msg"></span></div>
     <div class="grid" id="pkGrid"></div>
   </section>
 </main>
@@ -541,6 +581,99 @@ var ICONS = [
 
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+/* ---------- Interface language (EN / FR). Deck content always stays as written in the sheet.
+   Shares the "ell-lang" choice with the Emerald tools home page. The teacher area stays in English. */
+var LANG='en';
+try{ var _l=String(localStorage.getItem('ell-lang')||'').replace(/"/g,''); if(_l==='fr'||_l==='en') LANG=_l; }catch(e){}
+var I18N={
+en:{navDecks:'Decks', navPacks:'Packs', navRefresh:'Refresh', navRefreshT:'Load the latest cards from the sheet', navTeacher:'Teachers',
+  lead:'Pick a deck to study online, print it as cut-out cards, or download it for Anki, Quizlet or a spreadsheet.',
+  htDecks:'Decks', htPacks:'Flash card packs', loadingPacks:'Loading packs…', search:'Search decks', allCats:'All categories', allLevels:'All levels',
+  loadingDecks:'Loading decks…', updated:'Updated from the Google Sheet just now.', offline:'Offline: showing the decks saved on {d}.',
+  errDecks:'The decks could not be loaded.', errDecks2:'Check that you are online, then tap Refresh.',
+  study:'Study', print:'Print', download:'Download', mCsv:'Excel, Google Sheets, Numbers', mAnki:'File › Import, tab-separated', mQuizlet:'Paste into Import: tab + new line',
+  mPdf:'PDF cut-out cards', mPdfS:'Print › Save as PDF', share:'Share with a learner', mShareS:'Online deck or PDF link',
+  noMatch:'No deck matches your search.', noDecks:'No decks yet.',
+  allDecks:'← All decks', backVocab:'← Back to my vocabulary', tabCards:'Cards', tabList:'Word list',
+  loadingCards:'Loading cards…', errDeck:'This deck could not be loaded.', noCards:'This deck has no cards yet.',
+  notFoundT:'Deck not found', notFound:'This vocabulary list was not found. Please ask your trainer for a new link.',
+  printCards:'Print cards (PDF)', dlCsv:'Download CSV', dlAnki:'Download for Anki', dlQuizlet:'Download for Quizlet',
+  yourVocab:'Your vocabulary', loading:'Loading…', preparing:'Preparing your PDF…', dlPdf:'Download the PDF', studyOnline:'Study these words online instead',
+  errList:'Your vocabulary could not be loaded. Check your internet connection and open the link again.',
+  errEmpty:'This vocabulary list is empty or could not be loaded. Please try again later.',
+  errPdf:'The PDF could not be prepared ({e}). Check your internet connection and open the link again.', errPdf2:'The PDF could not be prepared ({e}).',
+  ready:'{n} words · ready to download', allPacks:'← All packs', loadingYour:'Loading your decks…', dlAll:'Download everything as one PDF',
+  vocab:'Vocabulary', noPack:'This link does not match a vocabulary pack. Please ask your trainer for a new link.', packEmpty:'This pack is empty for now.',
+  errPacks:'The packs could not be loaded ({e}).', all:'All', deck1:'1 deck', decksN:'{n} decks', open:'Open', noPacks:'No packs yet.',
+  prog:'Card {k} of {n} · known: {x}', progS:'{k}/{n} · ✓ {x}', progEnd:'{n} cards',
+  dir:'Word → Meaning', dirRev:'Meaning → Word', swap:'Swap the sides of the cards', shuffle:'Shuffle', examples:'Examples',
+  examplesT:'Show examples and notes on the back', fullOn:'Full screen', fullOff:'Leave full screen',
+  dHint:'Tap the card to flip it. Swipe right if you know it, left to see it again.',
+  again:'← Again', flip:'Flip', know:'Know →', listen:'Listen to the pronunciation',
+  done:'Deck finished', score:'You knew {x} of {n} cards the first time.', missed:'Practise the {n} missed', restart:'Start again',
+  fWord:'Word', fMeaning:'Meaning'},
+fr:{navDecks:'Jeux', navPacks:'Packs', navRefresh:'Actualiser', navRefreshT:'Charger les dernières cartes depuis la feuille', navTeacher:'Formateurs',
+  lead:'Choisissez un jeu pour l’étudier en ligne, l’imprimer en cartes à découper, ou le télécharger pour Anki, Quizlet ou un tableur.',
+  htDecks:'Jeux de cartes', htPacks:'Packs de cartes', loadingPacks:'Chargement des packs…', search:'Rechercher un jeu', allCats:'Toutes les catégories', allLevels:'Tous les niveaux',
+  loadingDecks:'Chargement des jeux…', updated:'Mis à jour depuis la feuille Google à l’instant.', offline:'Hors ligne : jeux enregistrés le {d}.',
+  errDecks:'Les jeux n’ont pas pu être chargés.', errDecks2:'Vérifiez votre connexion, puis touchez Actualiser.',
+  study:'Étudier', print:'Imprimer', download:'Télécharger', mCsv:'Excel, Google Sheets, Numbers', mAnki:'Fichier › Importer, séparé par tabulations', mQuizlet:'À coller dans Importer : tabulation + retour à la ligne',
+  mPdf:'Cartes PDF à découper', mPdfS:'Imprimer › Enregistrer en PDF', share:'Partager avec un apprenant', mShareS:'Jeu en ligne ou lien PDF',
+  noMatch:'Aucun jeu ne correspond à votre recherche.', noDecks:'Pas encore de jeux.',
+  allDecks:'← Tous les jeux', backVocab:'← Retour à mon vocabulaire', tabCards:'Cartes', tabList:'Liste de mots',
+  loadingCards:'Chargement des cartes…', errDeck:'Ce jeu n’a pas pu être chargé.', noCards:'Ce jeu n’a pas encore de cartes.',
+  notFoundT:'Jeu introuvable', notFound:'Cette liste de vocabulaire est introuvable. Demandez un nouveau lien à votre formateur.',
+  printCards:'Imprimer les cartes (PDF)', dlCsv:'Télécharger en CSV', dlAnki:'Télécharger pour Anki', dlQuizlet:'Télécharger pour Quizlet',
+  yourVocab:'Votre vocabulaire', loading:'Chargement…', preparing:'Préparation de votre PDF…', dlPdf:'Télécharger le PDF', studyOnline:'Étudier ces mots en ligne',
+  errList:'Votre vocabulaire n’a pas pu être chargé. Vérifiez votre connexion et rouvrez le lien.',
+  errEmpty:'Cette liste de vocabulaire est vide ou n’a pas pu être chargée. Réessayez plus tard.',
+  errPdf:'Le PDF n’a pas pu être préparé ({e}). Vérifiez votre connexion et rouvrez le lien.', errPdf2:'Le PDF n’a pas pu être préparé ({e}).',
+  ready:'{n} mots · prêt à télécharger', allPacks:'← Tous les packs', loadingYour:'Chargement de vos jeux…', dlAll:'Tout télécharger en un seul PDF',
+  vocab:'Vocabulaire', noPack:'Ce lien ne correspond à aucun pack. Demandez un nouveau lien à votre formateur.', packEmpty:'Ce pack est vide pour l’instant.',
+  errPacks:'Les packs n’ont pas pu être chargés ({e}).', all:'Tous', deck1:'1 jeu', decksN:'{n} jeux', open:'Ouvrir', noPacks:'Pas encore de packs.',
+  prog:'Carte {k} sur {n} · connues : {x}', progS:'{k}/{n} · ✓ {x}', progEnd:'{n} cartes',
+  dir:'Mot → Sens', dirRev:'Sens → Mot', swap:'Inverser les faces des cartes', shuffle:'Mélanger', examples:'Exemples',
+  examplesT:'Afficher les exemples et les notes au verso', fullOn:'Plein écran', fullOff:'Quitter le plein écran',
+  dHint:'Touchez la carte pour la retourner. Glissez à droite si vous la connaissez, à gauche pour la revoir.',
+  again:'← Revoir', flip:'Retourner', know:'Je sais →', listen:'Écouter la prononciation',
+  done:'Jeu terminé', score:'Vous connaissiez {x} cartes sur {n} du premier coup.', missed:'Revoir les {n} ratées', restart:'Recommencer',
+  fWord:'Mot', fMeaning:'Sens'}
+};
+function T(k, v){
+  var s=(I18N[LANG]&&I18N[LANG][k]!=null)?I18N[LANG][k]:(I18N.en[k]!=null?I18N.en[k]:k);
+  if(v) for(var n in v) s=s.split('{'+n+'}').join(v[n]);
+  return s;
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  var els=document.querySelectorAll('[data-i18n],[data-i18n-ph],[data-i18n-title],[data-i18n-aria]'), i, e, k;
+  for(i=0;i<els.length;i++){ e=els[i];
+    if((k=e.getAttribute('data-i18n'))) e.textContent=T(k);
+    if((k=e.getAttribute('data-i18n-ph'))) e.setAttribute('placeholder', T(k));
+    if((k=e.getAttribute('data-i18n-title'))) e.setAttribute('title', T(k));
+    if((k=e.getAttribute('data-i18n-aria'))){ e.setAttribute('aria-label', T(k)); if(e.id==='dSay') e.title=T(k); } }
+  $('lgEN').setAttribute('aria-pressed', LANG==='en'?'true':'false'); $('lgFR').setAttribute('aria-pressed', LANG==='fr'?'true':'false');
+  if(!$('dSay').innerHTML) $('dSay').innerHTML=SPEAKER;
+  backLabel(); if(window.DK) deskLabels();
+}
+function setLang(l){
+  LANG=l; try{ localStorage.setItem('ell-lang', l); }catch(e){}
+  applyLang();
+  if(!contentsReady) return;
+  homeLabels(); renderDecks();
+  if($('homePacks').className!=='hidden' && window.publicPacks) renderHomePacks();
+  if($('packView').className.indexOf('hidden')<0 && curPack) renderPack(curPack, !packId());
+  if($('study').className.indexOf('hidden')<0 && DK.cards.length) deskRedraw();
+}
+var lastOffline=null;
+function homeLabels(){
+  if(!window.decks) return;
+  fillFilter('fCat', decks.map(function(d){return d.cat;}), T('allCats'));
+  fillFilter('fLvl', decks.map(function(d){return d.level;}), T('allLevels'));
+  $('updated').innerHTML = lastOffline ? esc(T('offline',{d:new Date(lastOffline).toLocaleString(LANG==='fr'?'fr-FR':'en-GB')})) : esc(T('updated'));
+}
+function backLabel(){ $('backBtn').textContent=T(studyTab()&&packId()?'backVocab':'allDecks'); }
+
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 
@@ -589,7 +722,7 @@ function toObjects(text){
 function pick(o, names){ for(var i=0;i<names.length;i++){ if(o[names[i]]) return o[names[i]]; } return ''; }
 
 function loadContents(quiet){
-  if(!quiet){ $('homeState').className='state'; $('homeState').innerHTML='<div class="spinner"></div>Loading decks…'; }
+  if(!quiet){ $('homeState').className='state'; $('homeState').innerHTML='<div class="spinner"></div>'+T('loadingDecks'); }
   get(tabUrl(CONTENTS_TAB), function(t){
     var rows=toObjects(t);
     allDecks=[];
@@ -606,19 +739,17 @@ function loadContents(quiet){
     var c=lsGet('ell-fc-contents');
     if(quiet) return quiet(err);
     if(c && c.decks){ allDecks=c.decks; decks=allDecks.filter(function(d){return !d.hidden;}); afterContents(c.at); }
-    else if(learnerMode()){ showLearnerError('The vocabulary list could not be loaded. Check your internet connection and open the link again.'); }
+    else if(learnerMode()){ showLearnerError(T('errList')); }
     else showHomeError(err);
   });
 }
 function showHomeError(err){
   $('homeState').className='err';
-  $('homeState').innerHTML='<b>The decks could not be loaded.</b><br>Check that you are online, and that the Google Sheet is shared as “Anyone with the link can view” and has a tab called “'+esc(CONTENTS_TAB)+'”. ('+esc(err)+')';
+  $('homeState').innerHTML='<b>'+T('errDecks')+'</b><br>'+T('errDecks2')+' ('+esc(err)+')';
 }
 function afterContents(offlineAt){
   $('homeState').className='state hidden';
-  fillFilter('fCat', decks.map(function(d){return d.cat;}), 'All categories');
-  fillFilter('fLvl', decks.map(function(d){return d.level;}), 'All levels');
-  $('updated').innerHTML = offlineAt ? 'Offline: showing the decks saved on '+new Date(offlineAt).toLocaleString()+'.' : 'Updated from the Google Sheet just now.';
+  lastOffline=offlineAt; homeLabels();
   renderDecks();
   contentsReady=true;
   route();
@@ -654,18 +785,18 @@ function renderDecks(){
     html+='<article class="deck"><div class="circ">'+ICONS[n%ICONS.length]+'</div>'+
       '<h2>'+esc(d.title)+'</h2>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'')+
       '<p>'+esc(d.desc)+'</p><div class="acts">'+
-      '<button class="btn" onclick="openDeck('+n+')">Study</button>'+
-      '<button class="btn ghost" onclick="printDeck(decks['+n+'])">Print</button>'+
-      '<span class="dl"><button class="btn ghost" onclick="toggleMenu(event,'+n+')">Download ▾</button>'+
+      '<button class="btn" onclick="openDeck('+n+')">'+T('study')+'</button>'+
+      '<button class="btn ghost" onclick="printDeck(decks['+n+'])">'+T('print')+'</button>'+
+      '<span class="dl"><button class="btn ghost" onclick="toggleMenu(event,'+n+')">'+T('download')+' ▾</button>'+
       '<div class="dl-menu hidden" id="menu'+n+'">'+
-        '<button onclick="downloadDeck(decks['+n+'],\'csv\')">CSV<small>Excel, Google Sheets, Numbers</small></button>'+
-        '<button onclick="downloadDeck(decks['+n+'],\'anki\')">Anki<small>File › Import, tab-separated</small></button>'+
-        '<button onclick="downloadDeck(decks['+n+'],\'quizlet\')">Quizlet<small>Paste into Import: tab + new line</small></button>'+
-        '<button onclick="printDeck(decks['+n+'])">PDF cut-out cards<small>Print › Save as PDF</small></button>'+
-        '<button onclick="openShare(decks['+n+'])">Share with a learner<small>Online deck or PDF link</small></button>'+
+        '<button onclick="downloadDeck(decks['+n+'],\'csv\')">CSV<small>'+T('mCsv')+'</small></button>'+
+        '<button onclick="downloadDeck(decks['+n+'],\'anki\')">Anki<small>'+T('mAnki')+'</small></button>'+
+        '<button onclick="downloadDeck(decks['+n+'],\'quizlet\')">Quizlet<small>'+T('mQuizlet')+'</small></button>'+
+        '<button onclick="printDeck(decks['+n+'])">'+T('mPdf')+'<small>'+T('mPdfS')+'</small></button>'+
+        '<button onclick="openShare(decks['+n+'])">'+T('share')+'<small>'+T('mShareS')+'</small></button>'+
       '</div></span></div></article>';
   });
-  $('grid').innerHTML = html || (decks.length ? '<p class="state" style="width:100%">No deck matches your search.</p>' : '<p class="state" style="width:100%">No decks yet. Add a row to the Contents tab of the sheet.</p>');
+  $('grid').innerHTML = html || (decks.length ? '<p class="state" style="width:100%">'+T('noMatch')+'</p>' : '<p class="state" style="width:100%">'+T('noDecks')+'</p>');
 }
 function toggleMenu(e, n){
   e.stopPropagation();
@@ -680,7 +811,7 @@ document.addEventListener('click', closeMenus);
    ?study=<tab>     a deck on its own (learner)    ?pdf=<tab>[&layout=cards]  PDF for a learner
    ?pack=<id>       a learner's pack of decks                                              */
 var SECTIONS={home:'', study:'', learner:'learner', teacher:'', packView:''}, contentsReady=false;
-function only(id){ for(var k in SECTIONS){ $(k).className=(SECTIONS[k]?SECTIONS[k]+' ':'')+(k===id?'':'hidden'); } window.scrollTo(0,0); }
+function only(id){ if(id!=='study' && window.DK) deskLeave(); for(var k in SECTIONS){ $(k).className=(SECTIONS[k]?SECTIONS[k]+' ':'')+(k===id?'':'hidden'); } window.scrollTo(0,0); }
 function learnerMode(){ return !!(studyTab()||learnerTab()||packId()); }
 function findDeck(tab){ for(var i=0;i<allDecks.length;i++) if(allDecks[i].tab===tab) return allDecks[i]; return null; }
 function studyTab(){ return qParam('study'); }
@@ -699,11 +830,11 @@ function route(){
   if(st){
     var sd=findDeck(st);
     $('shareBtn').style.display='none';
-    if(pk){ $('backBtn').style.display=''; $('backBtn').textContent='← Back to my vocabulary'; } else $('backBtn').style.display='none';
+    if(pk){ $('backBtn').style.display=''; backLabel(); } else $('backBtn').style.display='none';
     if(sd) return showDeck(sd);
-    only('study'); $('deckTitle').textContent='Deck not found';
+    only('study'); $('deckTitle').textContent=T('notFoundT');
     $('modeCards').className='hidden'; $('modeList').className='hidden';
-    $('studyState').className='err'; $('studyState').innerHTML='This deck was not found. Please ask your trainer for a new link.';
+    $('studyState').className='err'; $('studyState').innerHTML=T('notFound');
     return;
   }
   if(pk) return showPack(pk);
@@ -733,12 +864,12 @@ function showDeck(deck){
   only('study');
   cur.deck=deck; $('deckTitle').textContent=deck.title; document.title=deck.title+' | Flashcards';
   $('modeCards').className='hidden'; $('modeList').className='hidden';
-  $('studyState').className='state'; $('studyState').innerHTML='<div class="spinner"></div>Loading cards…';
+  $('studyState').className='state'; $('studyState').innerHTML='<div class="spinner"></div>'+T('loadingCards'); backLabel();
   loadDeck(deck, function(cards, err){
-    if(!cards){ $('studyState').className='err'; $('studyState').innerHTML='<b>This deck could not be loaded.</b><br>Check that the sheet has a tab called “'+esc(deck.tab)+'”. ('+esc(err)+')'; return; }
-    if(!cards.length){ $('studyState').className='state'; $('studyState').innerHTML='This deck has no cards yet.'; return; }
+    if(!cards){ $('studyState').className='err'; $('studyState').innerHTML='<b>'+T('errDeck')+'</b><br>('+esc(err)+')'; return; }
+    if(!cards.length){ $('studyState').className='state'; $('studyState').innerHTML=T('noCards'); return; }
     $('studyState').className='state hidden';
-    cur.cards=cards; restart(); renderList(); setMode(cur.mode);
+    cur.cards=cards; renderList(); setMode(cur.mode); restart();
   });
 }
 function setMode(m){
@@ -746,61 +877,7 @@ function setMode(m){
   $('tabCards').className=m==='cards'?'on':''; $('tabList').className=m==='list'?'on':'';
   if(!cur.cards.length) return;
   $('modeCards').className=m==='cards'?'':'hidden'; $('modeList').className=m==='list'?'':'hidden';
-}
-function restart(){
-  var o=[], i, j, t;
-  for(i=0;i<cur.cards.length;i++) o.push(i);
-  if($('optShuffle').checked) for(i=o.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=o[i]; o[i]=o[j]; o[j]=t; }
-  cur.order=o; cur.i=0; cur.known=0; cur.seen={}; cur.again=[];
-  $('doneBox').className='done hidden'; $('cardBox').className='';
-  renderCard();
-}
-function faceHTML(c, side){
-  var showEx=$('optExample').checked, h='';
-  if(side==='front'){
-    if(c.img) h+='<img src="'+esc(c.img)+'" alt="">';
-    h+='<div class="main">'+esc(c.front)+'</div>';
-    if(c.front) h+=sayHTML(c.front);
-  } else {
-    h+='<div class="main">'+esc(c.back)+'</div>';
-    if(showEx && c.ex) h+='<div class="ex">'+esc(c.ex)+'</div>';
-    if(showEx && c.notes) h+='<div class="nt">'+esc(c.notes)+'</div>';
-  }
-  return h;
-}
-function renderCard(){
-  if(!cur.cards.length) return;
-  var c=cur.cards[cur.order[cur.i]], rev=$('optReverse').checked;
-  prefetchPron(c.front); if(cur.i+1<cur.order.length) prefetchPron(cur.cards[cur.order[cur.i+1]].front);
-  cur.flipped=false; $('card').className='card';
-  setTimeout(function(){
-    $('frontBody').innerHTML=faceHTML(c, rev?'back':'front');
-    $('backBody').innerHTML=faceHTML(c, rev?'front':'back');
-    $('lblFront').textContent=rev?'Meaning':'Word'; $('lblBack').textContent=rev?'Word':'Meaning';
-  }, cur.i===0?0:120);
-  $('counter').textContent='Card '+(cur.i+1)+' of '+cur.order.length+'   ·   Known: '+cur.known;
-  $('bar').style.width=(100*cur.i/cur.order.length)+'%';
-}
-function flip(){ cur.flipped=!cur.flipped; $('card').className='card'+(cur.flipped?' flipped':''); }
-function next(){ if(cur.i<cur.order.length-1){ cur.i++; renderCard(); } else finish(); }
-function prev(){ if(cur.i>0){ cur.i--; renderCard(); } }
-function mark(knew){
-  var idx=cur.order[cur.i];
-  if(!cur.seen[idx]){ cur.seen[idx]=knew?1:2; if(knew) cur.known++; else cur.again.push(idx); }
-  next();
-}
-function finish(){
-  $('bar').style.width='100%';
-  $('cardBox').className='hidden';
-  var total=cur.order.length, again=cur.again.length;
-  $('doneBox').className='done';
-  $('doneBox').innerHTML='<h2>Deck finished</h2><p>You knew <b>'+cur.known+'</b> of '+total+' cards.</p>'+
-    (again?'<button class="btn" onclick="practiseAgain()">Practise the '+again+' card'+(again>1?'s':'')+' marked “Again”</button> ':'')+
-    '<button class="btn ghost" onclick="restart()">Start the whole deck again</button>';
-}
-function practiseAgain(){
-  cur.order=cur.again.slice(); cur.i=0; cur.known=0; cur.seen={}; cur.again=[];
-  $('doneBox').className='done hidden'; $('cardBox').className=''; renderCard();
+  if(m==='cards'){ deskResize(); deskLoop(); } else deskLeave();
 }
 function renderList(){
   $('listBody').innerHTML=cur.cards.map(function(c){
@@ -808,17 +885,314 @@ function renderList(){
     return '<tr><td>'+(c.front?sayHTML(c.front,'inline'):'')+esc(c.front)+'</td><td>'+esc(c.back)+(c.ex?'<br><em>'+esc(c.ex)+'</em>':'')+(c.notes?'<br><small>'+esc(c.notes)+'</small>':'')+'</td></tr>';
   }).join('');
 }
-document.addEventListener('keydown', function(e){
-  if($('study').className==='hidden' || cur.mode!=='cards') return;
-  var t=e.target.tagName; if(t==='INPUT'||t==='SELECT') return;
-  if(e.keyCode===32||e.keyCode===13){ e.preventDefault(); flip(); }
-  else if(e.keyCode===39) next(); else if(e.keyCode===37) prev();
-});
-(function(){ var sx=null, s=$('scene');
-  s.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
-  s.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; sx=null;
-    if(Math.abs(dx)>60){ e.preventDefault(); if(dx<0) next(); else prev(); } });
+
+/* ---------- Study: the "desk stack" from Word Lens ----------
+   Cards lie in a stack on a desk; the top card comes up to the hand, flips in 3D,
+   swipe right (Know) puts it on the "known" pile, swipe left (Again) slides it under the stack.
+   3D uses three.js (vendor/three.min.js, MIT) on recent browsers. Old iPads, and decks with
+   pictures, get a flat card with the same buttons. This file stays ES5 for old iPads. */
+var DK={cards:[], queue:[], known:[], missed:{}, nMissed:0, active:-1, flipped:false, rev:!!lsGet('ell-fc-rev'), ex:lsGet('ell-fc-ex')!==false, three:null, raf:0, drag:null, use3d:false, timer:0};
+function RM(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function can3D(){
+  if(/[?&]flat=1/.test(location.search)) return false;
+  try{ new Function('class A{}; let f=()=>1; return f()'); }catch(e){ return false; }
+  try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; }
+}
+function loadThree(cb){
+  if(window.THREE) return cb(true);
+  var s=document.createElement('script'); s.src='vendor/three.min.js';
+  s.onload=function(){ cb(!!window.THREE); }; s.onerror=function(){ cb(false); };
+  document.head.appendChild(s);
+}
+function deskVisible(){ return $('study').className.indexOf('hidden')<0 && cur.mode==='cards' && $('modeCards').className.indexOf('hidden')<0; }
+
+/* called by showDeck once the cards are loaded */
+function restart(){
+  var hasImg=false, i;
+  for(i=0;i<cur.cards.length;i++) if(cur.cards[i].img) hasImg=true;
+  DK.cards=cur.cards.slice();
+  deskLabels();
+  var want=!hasImg && can3D();
+  if(!want){ setDeskMode(false); deskStart(); return; }
+  loadThree(function(ok){ setDeskMode(ok && initThree()); deskStart(); });
+}
+function setDeskMode(three){
+  DK.use3d=!!three;
+  $('deskWrap').className='deskwrap'+(DK.use3d?'':' flat')+($('deskWrap').className.indexOf(' full')>=0?' full':'');
+  $('dCv').className=DK.use3d?'':'hidden'; $('dFb').className=DK.use3d?'hidden':'';
+}
+function deskStart(){
+  clearTimeout(DK.timer);
+  var w=$('deskWrap'); w.className=w.className.replace(/ done/g,'');
+  $('dEnd').className='dend hidden';
+  DK.queue=[]; for(var i=0;i<DK.cards.length;i++) DK.queue.push(i);
+  DK.known=[]; DK.missed={}; DK.nMissed=0; DK.active=-1; DK.flipped=false;
+  if(!DK.use3d){ deskNext(); return; }
+  var X=DK.three, THREE=X.THREE;
+  deskClear3D();
+  deskResize();
+  var st=$('dStage'), sw=st.clientWidth||600, sh=st.clientHeight||400, n=DK.cards.length;
+  DK.cards.forEach(function(c, i){
+    var m=new THREE.Mesh(X.geo, deskMats(i)); m.castShadow=true; X.sc.add(m); X.meshes.push(m);
+    /* cards fly in from the bottom of the desk */
+    var ray=new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(((i%5)-2)*.08, -0.9), X.cam);
+    m.position.copy(ray.ray.origin).addScaledVector(ray.ray.direction, 1.1); m.quaternion.copy(X.cam.quaternion); m.scale.setScalar(.06);
+    deskAnim(i, slotPos(i,n), tableQ(i+1), 1, 900, .9, Math.min(i,30)*70);
+  });
+  deskLoop();
+  DK.timer=setTimeout(deskNext, RM()?0:900+Math.min(n,30)*70);
+}
+function deskNext(){
+  DK.flipped=false;
+  if(!DK.queue.length){ deskFinish(); return; }
+  DK.active=DK.queue[0];
+  var c=DK.cards[DK.active], nx=DK.queue[1];
+  $('dSay').setAttribute('data-say', c.front||''); $('dSay').style.visibility=c.front?'':'hidden';
+  prefetchPron(c.front); if(nx!=null) prefetchPron(DK.cards[nx].front);
+  if(DK.use3d) toHand(DK.active); else deskFlat(true);
+  deskProg();
+}
+function deskFlip(){
+  if(DK.active<0) return;
+  DK.flipped=!DK.flipped;
+  if(DK.use3d){ var X=DK.three; deskAnim(DK.active, X.hand, handQ(), 1, 520, .12); }
+  else $('card').className='card'+(DK.flipped?' flipped':'');
+}
+function deskKnow(){
+  if(DK.active<0) return;
+  var i=DK.active; DK.active=-1; DK.queue.shift(); DK.known.push(i);
+  if(DK.use3d){ var THREE=DK.three.THREE, k=DK.known.length-1;
+    deskAnim(i, new THREE.Vector3(2.5+((k%3)-1)*.05, .008+k*.016, .5), tableQ(i+7), 1, 700, .8); layStack(300); }
+  else deskFlatOut(1);
+  deskProg(); DK.timer=setTimeout(deskNext, RM()?0:420);
+}
+function deskAgain(){
+  if(DK.active<0) return;
+  var i=DK.active; DK.active=-1; if(!DK.missed[i]){ DK.missed[i]=1; DK.nMissed++; }
+  DK.queue.push(DK.queue.shift());
+  if(DK.use3d){ var X=DK.three, THREE=X.THREE, n=DK.queue.length, m=X.meshes[i], p=slotPos(n-1,n);
+    layStack(350, true); deskAnim(i, new THREE.Vector3(-2.4,.4,.2), tableQ(i+3), 1, 380, .3);
+    m.userData.after=function(){ m.position.y=-.02; deskAnim(i, p, tableQ(i+1), 1, 420, 0); }; }
+  else deskFlatOut(-1);
+  deskProg(); DK.timer=setTimeout(deskNext, RM()?0:(DK.use3d?820:420));
+}
+function deskProg(){
+  var tot=DK.cards.length;
+  $('dProg').textContent=T(window.innerWidth<600?'progS':'prog',{k:Math.min(DK.known.length+1,tot), n:tot, x:DK.known.length});
+}
+function deskFinish(){
+  DK.active=-1; var tot=DK.cards.length;
+  $('dEndT').textContent=T('done');
+  $('dEndP').textContent=T('score',{x:tot-DK.nMissed, n:tot});
+  $('dMissed').className=DK.nMissed?'btn':'btn hidden'; $('dMissed').textContent=T('missed',{n:DK.nMissed});
+  $('dEnd').className='dend'; $('deskWrap').className+=' done';
+  if(!DK.use3d) $('dFb').className='hidden';
+  $('dProg').textContent=T('progEnd',{n:tot});
+  try{ $('dEnd').getElementsByTagName('button')[DK.nMissed?0:1].focus(); }catch(e){}
+}
+function deskRestart(){ if(!DK.use3d) $('dFb').className=''; deskStart(); }
+function deskMissed(){
+  var keep=[]; for(var i=0;i<DK.cards.length;i++) if(DK.missed[i]) keep.push(DK.cards[i]);
+  DK.cards=keep; deskRestart();
+}
+function deskShuffle(){
+  var a=DK.cards, i, j, t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  deskRestart();
+}
+function deskSwap(){
+  DK.rev=!DK.rev; lsSet('ell-fc-rev', DK.rev); deskLabels(); deskRedraw();
+}
+function deskToggleEx(){
+  DK.ex=!DK.ex; lsSet('ell-fc-ex', DK.ex); deskLabels(); deskRedraw();
+}
+function deskRedraw(){
+  if(DK.use3d && DK.three){ DK.three.meshes.forEach(function(m,i){ disposeM(m); m.material=deskMats(i); }); if(DK.flipped) deskFlip(); }
+  else if(DK.active>=0){ DK.flipped=false; deskFlat(false); }
+}
+function deskLabels(){
+  $('dDir').textContent=DK.rev?T('dirRev'):T('dir'); $('dDir').title=T('swap');
+  $('dEx').setAttribute('aria-pressed', DK.ex?'true':'false'); $('dEx').title=T('examplesT');
+  $('dShuf').title=T('shuffle');
+  var full=$('deskWrap').className.indexOf(' full')>=0; $('dFull').title=T(full?'fullOff':'fullOn'); $('dFull').setAttribute('aria-label', $('dFull').title);
+  if(DK.active<0 && $('dEnd').className==='dend') deskFinish(); else if(DK.cards.length) deskProg();
+}
+function deskFull(){
+  var w=$('deskWrap'), on=w.className.indexOf(' full')<0;
+  w.className=on?w.className+' full':w.className.replace(/ full/g,'');
+  document.body.className=on?'deskfull':'';
+  deskLabels(); setTimeout(deskResize, 30);
+}
+function deskLeave(){ /* leaving the study screen */
+  clearTimeout(DK.timer);
+  if($('deskWrap').className.indexOf(' full')>=0) deskFull();
+}
+
+/* ---------- card faces ---------- */
+function deskSides(c){ /* what each side shows */
+  var word={k:'fWord', main:c.front}, mean={k:'fMeaning', main:c.back};
+  return DK.rev ? {front:mean, back:word} : {front:word, back:mean};
+}
+function deskFlat(reset){
+  var c=DK.cards[DK.active], s=deskSides(c);
+  var fb=$('dFb'); fb.className='';
+  $('card').className='card'; $('scene').style.webkitTransform=$('scene').style.transform='';
+  $('scene').style.opacity=''; $('scene').style.webkitTransition=$('scene').style.transition='';
+  function body(side, isBack){
+    var h='';
+    if(!isBack && side.k==='fWord' && c.img) h+='<img src="'+esc(c.img)+'" alt="">';
+    h+='<div class="main">'+esc(side.main||'—')+'</div>';
+    if(isBack && DK.ex && (c.ex||c.notes)){ h+='<div class="rule"></div>'; if(c.ex) h+='<div class="ex">'+esc(c.ex)+'</div>'; if(c.notes) h+='<div class="nt">'+esc(c.notes)+'</div>'; }
+    return h;
+  }
+  setTimeout(function(){
+    $('frontBody').innerHTML=body(s.front,false); $('backBody').innerHTML=body(s.back,true);
+    $('lblFront').textContent=T(s.front.k); $('lblBack').textContent=T(s.back.k);
+    $('brandF').textContent=$('brandB').textContent=cur.deck?cur.deck.title:'';
+  }, reset&&!RM()?120:0);
+}
+function deskFlatOut(dir){
+  var s=$('scene'); if(RM()) return;
+  s.style.webkitTransition=s.style.transition='transform .35s ease, opacity .35s ease';
+  s.style.webkitTransform=s.style.transform='translateX('+(dir*60)+'%) rotate('+(dir*8)+'deg)'; s.style.opacity='0';
+}
+function deskTheme(){
+  var cs=getComputedStyle(document.documentElement);
+  function v(n,d){ var x=(cs.getPropertyValue(n)||'').replace(/^\s+|\s+$/g,''); return x||d; }
+  return {bg:v('--card','#ffffff'), line:v('--line','#DADADA'), lineS:v('--line-strong','#BBBBBB'), strong:v('--text-strong','#323232'), text:v('--text','#777777'), em:v('--emerald','#49B190'), emd:v('--emerald-dark','#457865'), ems:v('--emerald-soft','#72B1A0')};
+}
+var CW=1024, CH=640, HF="Montserrat, 'Open Sans', sans-serif", BF="'Open Sans', sans-serif";
+function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+function lines(g, text, font, maxW, maxL){
+  g.font=font; var words=String(text||'').split(/\s+/), out=[''], i, tryL;
+  for(i=0;i<words.length;i++){ if(!words[i]) continue;
+    tryL=out[out.length-1]?out[out.length-1]+' '+words[i]:words[i];
+    if(g.measureText(tryL).width>maxW && out[out.length-1]) out.push(words[i]); else out[out.length-1]=tryL; }
+  if(out.length>maxL){ out=out.slice(0,maxL); out[maxL-1]+=' …'; }
+  return out;
+}
+function fit(g, text, weight, family, max, min, maxW, maxL){ /* biggest size that fits in maxL lines */
+  for(var s=max;s>min;s-=4){ if(lines(g,text,weight+' '+s+'px '+family,maxW,99).length<=maxL) return s; } return min;
+}
+function deskFace(c, sideName, th){
+  var cv=document.createElement('canvas'); cv.width=CW; cv.height=CH; var g=cv.getContext('2d');
+  var s=deskSides(c)[sideName], isBack=sideName==='back', W=CW-140;
+  rr(g,4,4,CW-8,CH-8,36); g.fillStyle=th.bg; g.fill(); g.lineWidth=4; g.strokeStyle=th.line; g.stroke();
+  g.save(); rr(g,4,4,CW-8,CH-8,36); g.clip(); g.fillStyle=th.em; g.fillRect(0,0,CW,14); g.restore();
+  g.textBaseline='alphabetic'; g.textAlign='left'; g.font='600 26px '+BF; g.fillStyle=th.ems; g.fillText(T(s.k).toUpperCase(),44,70);
+  g.textAlign='right'; g.font='600 22px '+BF; g.fillStyle=th.lineS;
+  var brand=cur.deck?cur.deck.title:''; while(brand.length>4 && g.measureText(brand).width>CW-200) brand=brand.slice(0,-2);
+  if(brand!==(cur.deck?cur.deck.title:'')) brand+='…'; g.fillText(brand,CW-44,CH-36);
+  g.textAlign='center';
+  var extra=isBack && DK.ex && (c.ex||c.notes), main=s.main||'—', size, font, L, i, y, lh;
+  if(!isBack){ /* front: one big word or meaning */
+    size=fit(g, main, '700', HF, s.k==='fWord'?120:96, 40, W, 3); font='700 '+size+'px '+HF; L=lines(g,main,font,W,3); lh=size*1.15;
+    y=CH/2+size*.35-(L.length-1)*lh/2; g.fillStyle=th.strong; g.font=font;
+    for(i=0;i<L.length;i++) g.fillText(L[i], CW/2, y+i*lh);
+    return cv;
+  }
+  size=fit(g, main, '700', HF, s.k==='fWord'?96:80, 36, W, extra?2:3); font='700 '+size+'px '+HF; L=lines(g,main,font,W,extra?2:3); lh=size*1.15;
+  if(!extra){ y=CH/2+size*.35-(L.length-1)*lh/2; }
+  else { y=150+size*.6; }
+  g.fillStyle=th.emd; g.font=font; for(i=0;i<L.length;i++) g.fillText(L[i], CW/2, y+i*lh);
+  if(!extra) return cv;
+  y+= (L.length-1)*lh + 54; g.fillStyle=th.line; g.fillRect(140,y,CW-280,2); y+=60;
+  if(c.ex){ font='italic 400 34px '+BF; L=lines(g,c.ex,font,W,c.notes?3:5); g.font=font; g.fillStyle=th.text; for(i=0;i<L.length;i++) g.fillText(L[i], CW/2, y+i*46); y+=L.length*46+10; }
+  if(c.notes && y<CH-80){ font='italic 400 28px '+BF; L=lines(g,c.notes,font,W,Math.max(1,Math.min(2,Math.floor((CH-80-y)/38)+1))); g.font=font; g.fillStyle=th.ems; for(i=0;i<L.length;i++) g.fillText(L[i], CW/2, y+i*38); }
+  return cv;
+}
+
+/* ---------- 3D desk (three.js) ---------- */
+function initThree(){
+  if(DK.three) return true;
+  var THREE=window.THREE, r;
+  try{ r=new THREE.WebGLRenderer({canvas:$('dCv'), antialias:true, alpha:true}); }catch(e){ return false; }
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); r.outputColorSpace=THREE.SRGBColorSpace; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+  var sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,1,.05,60); cam.position.set(0,4.1,4.3); cam.lookAt(0,.35,0);
+  sc.add(new THREE.AmbientLight(0xffffff,2.3));
+  var dl=new THREE.DirectionalLight(0xffffff,1.0); dl.position.set(-2.5,6,3); dl.castShadow=true; dl.shadow.mapSize.set(1024,1024);
+  dl.shadow.camera.left=-5; dl.shadow.camera.right=5; dl.shadow.camera.top=5; dl.shadow.camera.bottom=-5; dl.shadow.camera.near=1; dl.shadow.camera.far=20; dl.shadow.radius=6; sc.add(dl);
+  var tbl=new THREE.Mesh(new THREE.PlaneGeometry(30,30), new THREE.ShadowMaterial({opacity:.16})); tbl.rotation.x=-Math.PI/2; tbl.receiveShadow=true; sc.add(tbl);
+  DK.three={THREE:THREE, r:r, sc:sc, cam:cam, geo:new THREE.BoxGeometry(1.6,1,.014), meshes:[], hand:new THREE.Vector3(), handQ:new THREE.Quaternion(), aniso:Math.min(8,r.capabilities.getMaxAnisotropy())};
+  if(window.ResizeObserver) new ResizeObserver(deskResize).observe($('dStage')); else window.addEventListener('resize', deskResize);
+  if(window.matchMedia){ var mq=matchMedia('(prefers-color-scheme: dark)'); var re=function(){ if(DK.use3d) deskRedraw(); };
+    if(mq.addEventListener) mq.addEventListener('change', re); else if(mq.addListener) mq.addListener(re); }
+  return true;
+}
+function deskResize(){
+  var X=DK.three; if(!X || !DK.use3d) return;
+  var st=$('dStage'), w=st.clientWidth, h=st.clientHeight; if(!w||!h) return;
+  X.r.setSize(w,h,false); X.cam.aspect=w/h; X.cam.updateProjectionMatrix();
+  var tf=2*Math.tan(X.cam.fov*Math.PI/360), dist=Math.max(1.6/(.84*tf*X.cam.aspect), 1/(.62*tf)), fw=new X.THREE.Vector3();
+  X.cam.getWorldDirection(fw); X.hand.copy(X.cam.position).addScaledVector(fw,dist); X.handQ.copy(X.cam.quaternion); X.pxw=(tf*dist*X.cam.aspect)/w;
+  if(DK.active>=0 && X.meshes[DK.active] && !X.meshes[DK.active].userData.anim) toHand(DK.active,0);
+  if(!DK.raf) X.r.render(X.sc,X.cam);
+}
+function deskMats(i){
+  var X=DK.three, THREE=X.THREE, th=deskTheme(), c=DK.cards[i];
+  function mk(cv){ var t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=X.aniso; return new THREE.MeshLambertMaterial({map:t, alphaTest:.5}); }
+  var edge=new THREE.MeshLambertMaterial({color:new THREE.Color(th.lineS)});
+  return [edge,edge,edge,edge,mk(deskFace(c,'front',th)),mk(deskFace(c,'back',th))];
+}
+function disposeM(m){ (m.material instanceof Array?m.material:[m.material]).forEach(function(x){ if(x.map) x.map.dispose(); x.dispose(); }); }
+function deskClear3D(){ var X=DK.three; if(!X) return; X.meshes.forEach(function(m){ X.sc.remove(m); disposeM(m); }); X.meshes=[]; }
+function slotPos(k,n){ return new DK.three.THREE.Vector3(0, .008+(n-1-k)*.016, .15); }
+function tableQ(seed){ var THREE=DK.three.THREE;
+  var q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), ((seed*9301+49297)%233280/233280-.5)*.22);
+  return q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), -Math.PI/2)); }
+function handQ(){ var X=DK.three, q=X.handQ.clone(); if(DK.flipped) q.multiply(new X.THREE.Quaternion().setFromAxisAngle(new X.THREE.Vector3(0,1,0), Math.PI)); return q; }
+function deskAnim(i,p,q,s,dur,arc,delay){ var m=DK.three.meshes[i]; if(RM()) dur=0;
+  m.userData.anim={p0:m.position.clone(), q0:m.quaternion.clone(), s0:m.scale.x, p1:p.clone(), q1:q.clone(), s1:s, t0:performance.now()+(delay||0), dur:dur, arc:arc||0}; deskLoop(); }
+function toHand(i,dur){ deskAnim(i, DK.three.hand, handQ(), 1, dur==null?650:dur, dur===0?0:.35); }
+function layStack(dur, skipActive){ var n=DK.queue.length; DK.queue.forEach(function(ci,k){ if(skipActive && ci===DK.active) return; deskAnim(ci, slotPos(k,n), tableQ(ci+1), 1, dur, 0); }); }
+function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+function deskLoop(){ if(!DK.raf && DK.use3d) DK.raf=requestAnimationFrame(deskTick); }
+function deskTick(now){
+  DK.raf=0; var X=DK.three; if(!X || !DK.use3d || !deskVisible()) return;
+  DK.raf=requestAnimationFrame(deskTick);
+  X.meshes.forEach(function(m,i){
+    var a=m.userData.anim;
+    if(!a){ if(i===DK.active && !DK.drag) m.position.y=X.hand.y+Math.sin(now/700)*.008; return; }
+    var t=a.dur?(now-a.t0)/a.dur:1; if(t<0) return; if(t>=1){ t=1; m.userData.anim=null; }
+    var e=ease(t); m.position.lerpVectors(a.p0,a.p1,e); m.position.y+=Math.sin(Math.PI*e)*a.arc; m.quaternion.slerpQuaternions(a.q0,a.q1,e); m.scale.setScalar(a.s0+(a.s1-a.s0)*e);
+    if(!m.userData.anim && m.userData.after){ var f=m.userData.after; m.userData.after=null; f(); }
+  });
+  if(DK.drag && DK.active>=0){ var m=X.meshes[DK.active], dx=DK.drag.dx*X.pxw;
+    m.position.copy(X.hand); m.position.addScaledVector(new X.THREE.Vector3(1,0,0).applyQuaternion(X.handQ), dx);
+    var q=handQ(); q.multiply(new X.THREE.Quaternion().setFromAxisAngle(new X.THREE.Vector3(0,0,1), -dx*.25)); m.quaternion.copy(q); }
+  X.r.render(X.sc,X.cam);
+}
+
+/* ---------- input: tap to flip, swipe right = Know, left = Again ---------- */
+function onPtr(el,type,fn){
+  if(window.PointerEvent){ el.addEventListener('pointer'+type, fn); return; }
+  var tt={down:'touchstart',move:'touchmove',up:'touchend',cancel:'touchcancel'}[type];
+  el.addEventListener(tt, function(e){ var t=e.changedTouches&&e.changedTouches[0]; if(!t) return; fn({clientX:t.clientX, clientY:t.clientY, pointerId:0, target:e.target}); }, false);
+  if(type==='down') el.addEventListener('mousedown', function(e){ fn({clientX:e.clientX, clientY:e.clientY, pointerId:0, target:e.target}); }, false);
+  if(type==='up') el.addEventListener('mouseup', function(e){ fn({clientX:e.clientX, clientY:e.clientY, pointerId:0, target:e.target}); }, false);
+}
+(function(){
+  var STG=$('dStage');
+  function inEnd(e){ var n=e.target; while(n && n!==STG){ if(n.id==='dEnd') return true; n=n.parentNode; } return false; }
+  onPtr(STG,'down',function(e){ if(DK.active<0 || inEnd(e)) return; DK.drag={x:e.clientX, y:e.clientY, dx:0, t:Date.now()}; try{ STG.setPointerCapture(e.pointerId); }catch(x){} });
+  onPtr(STG,'move',function(e){ if(!DK.drag) return; DK.drag.dx=e.clientX-DK.drag.x;
+    if(!DK.use3d && Math.abs(DK.drag.dx)>6){ var s=$('scene'); s.style.webkitTransition=s.style.transition='none'; s.style.webkitTransform=s.style.transform='translateX('+DK.drag.dx+'px) rotate('+(DK.drag.dx/30)+'deg)'; } });
+  onPtr(STG,'up',function(e){ var d=DK.drag; DK.drag=null; if(!d) return;
+    var w=STG.clientWidth, s=$('scene');
+    if(Math.abs(d.dx)<8 && Math.abs(e.clientY-d.y)<8){ if(!DK.use3d){ s.style.webkitTransform=s.style.transform=''; } deskFlip(); return; }
+    if(d.dx>w*.18) deskKnow(); else if(d.dx<-w*.18) deskAgain();
+    else if(DK.use3d){ if(DK.active>=0) toHand(DK.active,250); }
+    else { s.style.webkitTransition=s.style.transition=''; s.style.webkitTransform=s.style.transform=''; } });
+  onPtr(STG,'cancel',function(){ DK.drag=null; if(DK.use3d && DK.active>=0) toHand(DK.active,250); else { var s=$('scene'); s.style.webkitTransform=s.style.transform=''; } });
 })();
+document.addEventListener('keydown', function(e){
+  if($('study').className.indexOf('hidden')>=0 || cur.mode!=='cards') return;
+  var t=e.target.tagName; if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA') return;
+  if($('shareOverlay').className.indexOf('hidden')<0) return;
+  if(e.keyCode===27 && $('deskWrap').className.indexOf(' full')>=0){ deskFull(); return; }
+  if(e.keyCode===32 || (e.keyCode===13 && t!=='BUTTON' && t!=='A')){ e.preventDefault(); deskFlip(); }
+  else if(e.keyCode===39){ e.preventDefault(); deskKnow(); } else if(e.keyCode===37){ e.preventDefault(); deskAgain(); }
+});
 
 /* ---------- Downloads ---------- */
 function fileName(deck, ext){ return 'Emerald flashcards - '+deck.title.replace(/[\\\/:*?"<>|]/g,'')+'.'+ext; }
@@ -893,19 +1267,19 @@ function showLearner(tab){
   only('learner');
   if(packId()){ $('lBack').href=packBack(); $('lBack').className='alt'; }
   var deck=findDeck(tab);
-  if(!deck){ showLearnerError('This vocabulary list was not found. Please ask your trainer for a new link.'); return; }
-  document.title=deck.title+' | Your vocabulary';
+  if(!deck){ showLearnerError(T('notFound')); return; }
+  document.title=deck.title+' | '+T('yourVocab');
   $('lTitle').textContent=deck.title;
   $('lDesc').textContent=deck.desc||'';
   $('lStudy').href='?study='+encodeURIComponent(deck.tab)+(packId()?'&pack='+encodeURIComponent(packId()):'')+(/[?&]sheet=/.test(location.search)?'&sheet='+sheetId():'');
   var layout=qParam('layout')==='cards'?'cards':'list';
   loadDeck(deck, function(cards, err){
-    if(!cards || !cards.length){ showLearnerError('This vocabulary list is empty or could not be loaded. Please try again later.'); return; }
+    if(!cards || !cards.length){ showLearnerError(T('errEmpty')); return; }
     buildPdf(deck, cards, layout, function(doc, e){
-      if(!doc){ showLearnerError('The PDF could not be prepared ('+e+'). Check your internet connection and open the link again.'); return; }
+      if(!doc){ showLearnerError(T('errPdf',{e:e})); return; }
       pdfDoc=doc; pdfName=deck.title.replace(/[\\\/:*?"<>|]/g,'')+(layout==='cards'?' - flashcards':' - vocabulary')+'.pdf';
       $('lStatus').className='state'; $('lStatus').style.padding='4px';
-      $('lStatus').innerHTML=cards.length+' words · ready to download';
+      $('lStatus').innerHTML=T('ready',{n:cards.length});
       $('lBtn').className='btn'; $('lStudy').className='alt';
       if(!APP && !/iPad|iPhone|iPod/.test(navigator.userAgent) && !(navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){ try{ savePdf(); }catch(x){} }
     });
@@ -1433,7 +1807,7 @@ var packItems=[], curPack=null;
 function showPack(id, inSite){
   only('packView');
   $('pkBack').className=inSite?'btn ghost small':'btn ghost small hidden';
-  $('pkState').className='state'; $('pkState').innerHTML='<div class="spinner"></div>Loading the decks…';
+  $('pkState').className='state'; $('pkState').innerHTML='<div class="spinner"></div>'+T('loadingYour');
   $('pkGrid').innerHTML=''; $('pkMsg').className='packmsg hidden'; $('pkAllBox').className='hidden'; $('pkWho').textContent=''; $('pkTitle').textContent='';
   loadPublicPacks(function(pubs){
     var p=null; (pubs||[]).forEach(function(x){ if(x.id===id) p=x; });
@@ -1443,8 +1817,8 @@ function showPack(id, inSite){
   });
 }
 function packMissing(notFound){
-  $('pkTitle').textContent='Vocabulary';
-  $('pkState').className='err'; $('pkState').innerHTML=notFound?'This link does not match a vocabulary pack. Please ask your trainer for a new link.':'Your vocabulary could not be loaded. Check your internet connection and open the link again.';
+  $('pkTitle').textContent=T('vocab');
+  $('pkState').className='err'; $('pkState').innerHTML=notFound?T('noPack'):T('errList');
 }
 function renderPack(p, inSite){
   curPack=p; document.title=p.title+' | Emerald Language Learning';
@@ -1457,10 +1831,10 @@ function renderPack(p, inSite){
     var pdf='?pdf='+encodeURIComponent(d.tab)+(inSite?'':'&pack='+encodeURIComponent(p.id))+sheetQ();
     var meta=[d.level].filter(Boolean).join(' · ');
     html+='<article class="deck"><div class="circ">'+ICONS[i%ICONS.length]+'</div><h2>'+esc(d.title)+'</h2>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'')+'<p>'+esc(d.desc)+'</p><div class="acts">'+
-      '<a class="btn" href="'+study+'">Study</a><a class="btn ghost" href="'+pdf+'">PDF</a></div></article>';
+      '<a class="btn" href="'+study+'">'+T('study')+'</a><a class="btn ghost" href="'+pdf+'">PDF</a></div></article>';
   });
   $('pkGrid').innerHTML=html;
-  $('pkState').className=n?'state hidden':'state'; if(!n) $('pkState').textContent='This pack is empty for now.';
+  $('pkState').className=n?'state hidden':'state'; if(!n) $('pkState').textContent=T('packEmpty');
   $('pkAllBox').className=n>1?'':'hidden';
 }
 
@@ -1472,10 +1846,10 @@ var PLANE_ICON='<svg viewBox="0 0 24 24" style="width:50px;height:50px" fill="no
   '<rect x="5.6" y="10.4" width="1.8" height="3.2" rx=".9"/><rect x="16.6" y="10.4" width="1.8" height="3.2" rx=".9"/></svg>';
 function catIcon(cat, k){ return /aviat|aircraft|aéro|aero|flight|pilot/i.test(cat||'') ? PLANE_ICON : ICONS[k%ICONS.length]; }
 function showHomePacks(){
-  only('home'); document.title='Flash card packs | Emerald Language Learning';
+  only('home'); document.title=T('htPacks')+' | Emerald Language Learning';
   $('homeDecks').className='hidden'; $('homePacks').className=''; $('htDecks').className=''; $('htPacks').className='on';
   loadPublicPacks(function(packs, err){
-    if(!packs){ $('ppState').className='err'; $('ppState').textContent='The packs could not be loaded ('+err+').'; return; }
+    if(!packs){ $('ppState').className='err'; $('ppState').textContent=T('errPacks',{e:err}); return; }
     renderHomePacks();
   });
 }
@@ -1485,7 +1859,7 @@ function renderHomePacks(){
   packs.forEach(function(p){ var c=p.category||'General'; if(!seen[c]){ seen[c]=1; cats.push(c); } });
   cats.sort(function(a,b){ var ia=DEFAULT_CATS.indexOf(a), ib=DEFAULT_CATS.indexOf(b); ia=ia<0?99:ia; ib=ib<0?99:ib; return ia-ib || (a<b?-1:1); });
   if(packCat && !seen[packCat]) packCat='';
-  $('pkChips').innerHTML=cats.length>1 ? ['<button class="'+(packCat?'':'on')+'" onclick="setPackCat(\'\')">All</button>'].concat(cats.map(function(c){ return '<button class="'+(packCat===c?'on':'')+'" data-c="'+esc(c)+'" onclick="setPackCat(this.getAttribute(\'data-c\'))">'+esc(c)+'</button>'; })).join('') : '';
+  $('pkChips').innerHTML=cats.length>1 ? ['<button class="'+(packCat?'':'on')+'" onclick="setPackCat(\'\')">'+T('all')+'</button>'].concat(cats.map(function(c){ return '<button class="'+(packCat===c?'on':'')+'" data-c="'+esc(c)+'" onclick="setPackCat(this.getAttribute(\'data-c\'))">'+esc(c)+'</button>'; })).join('') : '';
   /* one continuous grid, sorted by category; the category is shown on each card */
   var html='', k=0;
   cats.forEach(function(c){
@@ -1493,17 +1867,17 @@ function renderHomePacks(){
     packs.forEach(function(p){
       if((p.category||'General')!==c) return;
       var n=p.decks.filter(function(t){ return findDeck(t); }).length;
-      html+='<article class="deck"><div class="circ">'+catIcon(c+' '+p.title, k++)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+esc(c)+' · '+n+' deck'+(n===1?'':'s')+'</div><p>'+esc(p.message)+'</p><div class="acts">'+
-        '<a class="btn" href="#pack='+encodeURIComponent(p.id)+'">Open</a></div></article>';
+      html+='<article class="deck"><div class="circ">'+catIcon(c+' '+p.title, k++)+'</div><h2>'+esc(p.title)+'</h2><div class="meta">'+esc(c)+' · '+T(n===1?'deck1':'decksN',{n:n})+'</div><p>'+esc(p.message)+'</p><div class="acts">'+
+        '<a class="btn" href="#pack='+encodeURIComponent(p.id)+'">'+T('open')+'</a></div></article>';
     });
   });
   $('ppGrid').innerHTML=html;
-  $('ppState').className=packs.length?'state hidden':'state'; if(!packs.length) $('ppState').textContent='No packs yet.';
+  $('ppState').className=packs.length?'state hidden':'state'; if(!packs.length) $('ppState').textContent=T('noPacks');
 }
 
 function packPdf(){
   var tabs=curPack.decks.filter(function(t){ return findDeck(t); }), items=[], left=tabs.length;
-  $('pkAll').disabled=true; $('pkAllMsg').className='msg'; $('pkAllMsg').textContent='Preparing your PDF…';
+  $('pkAll').disabled=true; $('pkAllMsg').className='msg'; $('pkAllMsg').textContent=T('preparing');
   tabs.forEach(function(t, i){
     loadDeck(findDeck(t), function(cards){
       items[i]={deck:findDeck(t), cards:cards||[]};
@@ -1511,7 +1885,7 @@ function packPdf(){
       items=items.filter(function(x){ return x.cards.length; });
       buildPackPdf(curPack.title, items, function(doc, e){
         $('pkAll').disabled=false;
-        if(!doc){ $('pkAllMsg').className='msg bad'; $('pkAllMsg').textContent='The PDF could not be prepared ('+e+').'; return; }
+        if(!doc){ $('pkAllMsg').className='msg bad'; $('pkAllMsg').textContent=T('errPdf2',{e:e}); return; }
         $('pkAllMsg').textContent='';
         savePdfDoc(doc, curPack.title.replace(/[\\\/:*?"<>|]/g,'')+'.pdf');
       });
@@ -1530,6 +1904,7 @@ if(APP){ /* way back to the other Emerald tools */
   var toolsLink=document.createElement('a'); toolsLink.textContent='\u2190 Tools'; toolsLink.href='https://appassets.androidplatform.net/assets/index.html';
   $('topNav').insertBefore(toolsLink, $('topNav').firstChild);
 }
+applyLang();
 loadContents();
 </script>
 </body>
