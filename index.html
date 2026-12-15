@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="theme.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flashcards | Emerald Language Learning</title>
@@ -148,6 +148,8 @@ body.deskfull{overflow:hidden}
 .lang button[aria-pressed=true]{background:var(--emerald);color:#fff}
 .topr{display:flex;align-items:center}
 @media (max-width:600px){.top{flex-wrap:wrap;row-gap:8px}.topr{width:100%;justify-content:space-between}.top nav a:first-child{margin-left:0}.lang{margin-left:10px}.lang button{padding:4px 8px}}
+.topr .theme-btn{margin-left:14px}.topr .theme-btn+.lang{margin-left:6px}
+@media (max-width:600px){.top{padding-left:12px;padding-right:12px}.top nav a{margin-left:9px;font-size:.84rem}.topr .theme-btn{margin-left:2px;width:34px!important}.topr .theme-btn+.lang{margin-left:2px}.lang button{padding:4px 7px;font-size:.82rem}}
 @media (prefers-color-scheme: dark){
   .deskwrap{background:radial-gradient(120% 90% at 50% 30%,var(--card),var(--bg) 70%)}
   .dtop,.tool,.face,.dend>div,.lang button{background:var(--card)}
